@@ -18,6 +18,19 @@ export type Command = {
     description: string
 }
 
+const jsonOptions: CommandOption[] = [
+    {
+        name: 'indent',
+        flags: ['--indent'],
+        description: 'Indent JSON with two spaces (default)'
+    },
+    {
+        name: 'compact',
+        flags: ['--compact'],
+        description: 'Print JSON on a single line'
+    }
+]
+
 const commands: Command[] = [
     {
         name: 'parse',
@@ -32,13 +45,15 @@ const commands: Command[] = [
                 name: 'upgrade',
                 flags: ['-u', '--upgrade'],
                 description: 'Upgrade deprecated GPL identifiers (e.g. LGPL-2.0) to non-deprecated versions (e.g. LGPL-2.0-only)'
-            }
+            },
+            ...jsonOptions
         ],
         description: 'Parse an expression into a structured object'
     },
     {
         name: 'validate',
         flags: ['-v', '--validate'],
+        commandOptions: jsonOptions,
         description: 'Validate the semantic correctness of an expression'
     },
     {

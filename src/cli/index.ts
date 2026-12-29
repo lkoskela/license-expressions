@@ -8,6 +8,11 @@ import normalize from '../normalizer'
 import { parseCLIOptions, CLIOptions, usage } from './options'
 
 
+const formatJSON = (result: unknown, { options }: CLIOptions): string => {
+    const compact = options.lastIndexOf('compact') > options.lastIndexOf('indent')
+    return JSON.stringify(result, null, compact ? 0 : 2)
+}
+
 const parseCommand = (options: CLIOptions): string => {
     try {
         const strictSyntax = options.options.includes('strict')
@@ -17,14 +22,14 @@ const parseCommand = (options: CLIOptions): string => {
             expression: ast,
             errors: validate(options.expression).errors
         }
-        return JSON.stringify(result, null, 2)
+        return formatJSON(result, options)
     } catch (error: any) {
-        return JSON.stringify({ expression: undefined, errors: [error.message] }, null, 2)
+        return formatJSON({ expression: undefined, errors: [error.message] }, options)
     }
 }
 
 const validateCommand = (options: CLIOptions): string => {
-    return JSON.stringify(validate(options.expression), null, 2)
+    return formatJSON(validate(options.expression), options)
 }
 
 const normalizeCommand = (options: CLIOptions): string => {

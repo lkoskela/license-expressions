@@ -141,10 +141,15 @@ This is an example of how to list things you need to use the software and how to
 
 After installing for command-line use, run the `spdx` command and pass an SPDX expression to it for parsing. The `spdx` command will print out a JSON representation of the given SPDX expression, or a JSON object describing the error should the parsing fail for some reason.
 
+By default, parsing and validation indent JSON with two spaces. Use `--compact` for single-line output in scripts, or `--indent` to request the default explicitly. Put the flag after the command, as in `spdx --validate --compact "MIT"`. If both flags appear, the last one wins.
+
    ```sh
    $ npm install -g license-expressions
    $ npm link
    # => the executable `spdx` should now be in your PATH
+
+   $ spdx --compact "MIT"
+   # => {"expression":{"license":"MIT"},"errors":[]}
 
    $ spdx "GPL-3.0+"
    # => {
