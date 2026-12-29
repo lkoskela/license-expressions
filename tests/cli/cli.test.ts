@@ -69,6 +69,28 @@ describe('CLI', () => {
             expect(outputWithImplicitMode).toBe(outputWithExplicitParseMode)
         })
 
+        describe('JSON formatting', () => {
+            it.each([
+                ['', 'MIT'],
+                ['-v', 'unknown'],
+                ['-s', 'foo and bar are not valid identifiers']
+            ])('keeps the same JSON for %s "%s" in either format', (mode, expression) => {
+                const run = (flags: string) => executeShellCommand(`spdx ${mode} ${flags} "${expression}"`).stdout
+                const defaultOutput = run('')
+                const result = JSON.parse(defaultOutput)
+
+                expect(defaultOutput).toBe(JSON.stringify(result, null, 2) + '\n')
+                expect(run('--indent')).toBe(defaultOutput)
+                expect(run('--compact')).toBe(JSON.stringify(result) + '\n')
+            })
+
+            it('uses the last format flag', () => {
+                const run = (flags: string) => executeShellCommand(`spdx ${flags} MIT`).stdout
+                expect(run('--compact --indent')).toBe(run('--indent'))
+                expect(run('--indent --compact')).toBe(run('--compact'))
+            })
+        })
+
         describe('parsing (-p)', () => {
 
             describe('parameter aliases', () => {
